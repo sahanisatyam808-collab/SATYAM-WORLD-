@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d20">
+  <title>SATYAM WORLD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">SW</div>
+      <div><p class="eyebrow">ANIME MULTIVERSE</p><h1>SATYAM <span>WORLD</span></h1></div>
+      <div class="online-pill"><i></i> WORLD GATE</div>
+    </header>
+
+    <section id="entry-screen" class="screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR STORY STARTS HERE</p>
+          <h2>Enter a world<br><span>of your own.</span></h2>
+          <p class="muted">Create your player profile and step into the SATYAM WORLD universe.</p>
+        </div>
+        <div class="portal-art" aria-hidden="true"><div class="portal-ring"></div><div class="portal-core">✦</div><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span></div>
+      </div>
+
+      <div class="panel auth-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="signup">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label for="player-name">Player name</label>
+          <input id="player-name" autocomplete="username" placeholder="Enter your player name" required maxlength="20">
+          <label for="player-password">Password</label>
+          <input id="player-password" type="password" autocomplete="current-password" placeholder="Enter password" required minlength="4">
+          <button class="primary-btn" type="submit" id="auth-submit">ENTER WORLD <span>➜</span></button>
+          <p id="auth-message" class="form-message" aria-live="polite">Demo mode: account details are saved only in this browser.</p>
+        </form>
+        <button id="guest-entry" class="text-btn">Continue as guest</button>
+        <button id="forgot-password" class="text-btn subtle">Forgot password?</button>
+      </div>
+      <p class="disclaimer">Prototype account only. Do not use a real or reused password. Cloud accounts need a secure backend connection.</p>
+    </section>
+
+    <section id="world-screen" class="screen hidden">
+      <div class="welcome-row">
+        <div><p class="eyebrow">PLAYER PROFILE</p><h2>Welcome, <span id="welcome-name">Explorer</span></h2><p class="muted">Your adventure is waiting.</p></div>
+        <button id="logout" class="outline-btn">Log out</button>
+      </div>
+      <div class="profile-strip panel">
+        <div class="avatar">✦</div><div><strong id="profile-name">Explorer</strong><p class="muted">World Explorer · Level 1</p></div><span class="save-tag">LOCAL SAVE</span>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>World Gates</h2></div></div>
+      <button id="zombie-gate" class="mode-card zombie-card">
+        <div class="mode-art"><span>☣</span></div>
+        <div class="mode-copy"><span class="mode-tag">SURVIVAL MODE</span><h3>Zombie Apocalypse</h3><p>Explore abandoned zones, complete missions and face powerful bosses.</p><span class="card-link">OPEN ZOMBIE WORLD ↗</span></div>
+      </button>
+      <div class="coming-grid">
+        <div class="mini-card"><span>🏡</span><strong>My Home</strong><small>Coming next</small></div>
+        <div class="mini-card"><span>🧑‍🎨</span><strong>Character</strong><small>Coming next</small></div>
+        <div class="mini-card"><span>🎒</span><strong>Inventory</strong><small>Coming next</small></div>
+      </div>
+    </section>
+
+    <section id="zombie-screen" class="screen hidden">
+      <button id="back-world" class="back-btn">← Back to World Gates</button>
+      <div class="zombie-hero">
+        <p class="eyebrow">SURVIVAL PROTOCOL 01</p>
+        <h2>ZOMBIE<br><span>APOCALYPSE</span></h2>
+        <p>Stay alert. Explore carefully. Work together to survive.</p>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">SELECT YOUR ZONE</p><h2>Survival Maps</h2></div></div>
+      <div class="map-grid">
+        <button class="map-card selected" data-map="Dead City"><span class="map-icon">🏙️</span><strong>Dead City</strong><small>Urban survival zone</small></button>
+        <button class="map-card" data-map="Abandoned School"><span class="map-icon">🏫</span><strong>Abandoned School</strong><small>Search and rescue</small></button>
+        <button class="map-card" data-map="Frozen Forest"><span class="map-icon">🌲</span><strong>Frozen Forest</strong><small>Cold-weather challenge</small></button>
+        <button class="map-card" data-map="Secret Laboratory"><span class="map-icon">🧪</span><strong>Secret Laboratory</strong><small>Find the hidden research</small></button>
+      </div>
+      <div class="panel mission-panel">
+        <div><p class="eyebrow">MISSION BRIEF</p><h3 id="selected-map-title">Dead City</h3><p id="mission-description" class="muted">Search the district, collect supplies and reach the safe zone.</p></div>
+        <div class="mission-stats"><span>MODE<strong>Solo</strong></span><span>THREAT<strong>Unknown</strong></span><span>REWARD<strong>XP</strong></span></div>
+        <button id="start-mission" class="primary-btn">START MISSION <span>➜</span></button>
+        <p id="mission-message" class="form-message" aria-live="polite">Select a map to review its mission.</p>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">KNOWN THREATS</p><h2>Boss Encounters</h2></div></div>
+      <div class="boss-row"><div class="boss-icon">👑</div><div><strong>Zombie King</strong><p class="muted">The final challenge of the city zone.</p></div><span class="locked">LOCKED</span></div>
+      <div class="boss-row"><div class="boss-icon">🦾</div><div><strong>Shadow Titan</strong><p class="muted">A powerful enemy in the frozen region.</p></div><span class="locked">LOCKED</span></div>
+      <p class="disclaimer">This is the first playable UI prototype. Mission gameplay, online co-op, secure cloud saves and voice chat are not connected yet.</p>
+    </section>
+    <footer>© SATYAM WORLD · GAME PROTOTYPE</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
