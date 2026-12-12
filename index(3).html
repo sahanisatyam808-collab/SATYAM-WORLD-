@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101326">
+  <title>SATYAM WORLD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="logo-mark">SW</div>
+      <p class="eyebrow">ANIME MULTIVERSE</p>
+      <h1>SATYAM <span>WORLD</span></h1>
+      <p class="muted">Enter a world made by creators.</p>
+      <div class="auth-tabs">
+        <button class="tab active" data-auth="login">Login</button>
+        <button class="tab" data-auth="signup">Create account</button>
+      </div>
+      <form id="authForm">
+        <label>Player name</label>
+        <input id="playerName" autocomplete="username" placeholder="Enter player name" required>
+        <label>Password</label>
+        <input id="playerPassword" type="password" autocomplete="current-password" placeholder="At least 4 characters" required minlength="4">
+        <button class="primary wide" type="submit" id="authSubmit">Enter World</button>
+      </form>
+      <button class="guest-btn" id="guestBtn">Continue as guest</button>
+      <p class="tiny">Demo accounts are saved on this device only.</p>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div id="gameApp" class="app hidden">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="brand"><span class="brand-icon">✦</span><div><b>SATYAM WORLD</b><small>THE ANIME MULTIVERSE</small></div></div>
+      <div class="wallet">
+        <span>🪙 <b id="coinCount">0</b></span>
+        <span>💎 <b id="diamondCount">0</b></span>
+        <span>🔷 <b id="crystalCount">0</b></span>
+      </div>
+      <button class="avatar-mini" id="profileBtn">👤</button>
+    </header>
+
+    <aside id="sideMenu" class="side-menu">
+      <div class="side-profile"><div class="avatar-large">🧑‍🚀</div><b id="sideName">Player</b><small>WORLD EXPLORER</small></div>
+      <nav>
+        <button data-page="home" class="nav-item selected">🏠 <span>Play Game</span></button>
+        <button data-page="myhome" class="nav-item">🏡 <span>My Home</span></button>
+        <button data-page="character" class="nav-item">🧑‍🎤 <span>Character</span></button>
+        <button data-page="inventory" class="nav-item">🎒 <span>Inventory</span></button>
+        <button data-page="pets" class="nav-item">🐉 <span>Pets</span></button>
+        <button data-page="friends" class="nav-item">👥 <span>Friends</span></button>
+        <button data-page="creator" class="nav-item">🎨 <span>Creator Hub</span></button>
+        <button data-page="shop" class="nav-item">🛍️ <span>Item Shop</span></button>
+        <button data-page="help" class="nav-item">❔ <span>Help Center</span></button>
+      </nav>
+      <button class="logout-btn" id="logoutBtn">↪ Log out</button>
+    </aside>
+
+    <main class="main-content">
+      <section id="page-home" class="page active">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</p>
+            <h1>Welcome to a<br><span>WORLD WITHOUT LIMITS</span></h1>
+            <p>Explore new lands, build your home and create your own legends.</p>
+            <button class="primary" data-page="modes">Explore worlds <span>→</span></button>
+          </div>
+          <div class="hero-art"><div class="moon"></div><div class="castle">🏯</div><div class="hero-avatar">🧙</div><div class="pet">🐉</div><div class="blossom">🌸</div></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR PATH</p><h2>Worlds to explore</h2></div><span class="online-pill">● WORLD ONLINE</span></div>
+        <div class="world-grid">
+          <article class="world-card anime-card"><div class="world-icon">⚔️</div><div><span class="card-tag">ADVENTURE</span><h3>Anime Adventure</h3><p>Explore the multiverse and discover new places.</p></div><button class="outline" data-page="modes">Explore</button></article>
+          <article class="world-card zombie-card"><div class="world-icon">🧟</div><div><span class="card-tag">SURVIVAL</span><h3>Zombie Apocalypse</h3><p>Choose a map and prepare for survival missions.</p></div><button class="outline" data-page="zombie">Enter</button></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Creator & community</h2></div></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-page="creator"><span>🎨</span><b>Creator Hub</b><small>Design your own content</small></button>
+          <button class="feature-card" data-page="myhome"><span>🏡</span><b>Your Home</b><small>Build your dream space</small></button>
+          <button class="feature-card" data-page="character"><span>🧑‍🎤</span><b>Character Studio</b><small>Customize your hero</small></button>
+          <button class="feature-card" data-page="shop"><span>💎</span><b>Item Shop</b><small>Browse rare items</small></button>
+        </div>
+      </section>
+
+      <section id="page-modes" class="page">
+        <p class="eyebrow">GAME MODES</p><h2>Choose your adventure</h2>
+        <div class="mode-list">
+          <article class="mode-card"><span>🌸</span><div><h3>Anime Adventure</h3><p>Explore the peaceful anime world.</p></div><button class="primary" data-page="character">Select</button></article>
+          <article class="mode-card"><span>🧟</span><div><h3>Zombie Apocalypse</h3><p>Survive across four different maps.</p></div><button class="primary" data-page="zombie">Select</button></article>
+          <article class="mode-card"><span>🏡</span><div><h3>Home & Life</h3><p>Decorate and upgrade your home.</p></div><button class="primary" data-page="myhome">Select</button></article>
+          <article class="mode-card"><span>🎨</span><div><h3>Creator World</h3><p>Make and save your own ideas.</p></div><button class="primary" data-page="creator">Select</button></article>
+        </div>
+      </section>
+
+      <section id="page-zombie" class="page">
+        <p class="eyebrow">SURVIVAL MODE</p><h2>Zombie Apocalypse</h2><p class="muted">Choose a destination for your next mission.</p>
+        <div class="map-grid">
+          <button class="map-card" data-map="Dead City"><span>🌆</span><b>Dead City</b><small>Abandoned streets</small></button>
+          <button class="map-card" data-map="Abandoned School"><span>🏫</span><b>Abandoned School</b><small>Silent corridors</small></button>
+          <button class="map-card" data-map="Frozen Forest"><span>🌲</span><b>Frozen Forest</b><small>Snow-covered woods</small></button>
+          <button class="map-card" data-map="Secret Laboratory"><span>🧪</span><b>Secret Laboratory</b><small>Unknown experiments</small></button>
+        </div>
+        <div class="mission-panel"><div><p class="eyebrow">MISSION PREVIEW</p><h3 id="selectedMap">Select a map</h3><p id="mapDescription" class="muted">Your selected map will appear here.</p></div><button id="missionBtn" class="primary" disabled>Start mission</button></div>
+        <p id="missionMessage" class="message"></p>
+      </section>
+
+      <section id="page-character" class="page"><p class="eyebrow">HERO STUDIO</p><h2>Character Creator</h2><div class="studio-panel"><div class="character-preview" id="characterPreview">🧑‍🎤</div><div class="studio-controls"><label>Choose hairstyle</label><select id="hairSelect"><option>Classic</option><option>Spiky</option><option>Long</option><option>Messy</option></select><label>Choose outfit</label><select id="outfitSelect"><option>Adventurer</option><option>School uniform</option><option>Warrior</option><option>Explorer</option></select><label>Choose accessory</label><select id="accessorySelect"><option>None</option><option>Red scarf</option><option>Wings</option><option>Crown</option></select><button class="primary" id="saveCharacter">Save character</button><p id="characterMessage" class="message"></p></div></div></section>
+
+      <section id="page-inventory" class="page"><p class="eyebrow">YOUR COLLECTION</p><h2>Inventory</h2><div class="empty-panel">🎒<h3>Your inventory</h3><p>Items you earn or unlock will appear here.</p><span class="muted">Collection system: starter preview</span></div></section>
+      <section id="page-pets" class="page"><p class="eyebrow">YOUR COMPANIONS</p><h2>Pets</h2><div class="empty-panel">🐉<h3>Dragon companion</h3><p>Your future pet collection starts here.</p></div></section>
+      <section id="page-friends" class="page"><p class="eyebrow">COMMUNITY</p><h2>Friends & Guild</h2><div class="empty-panel">👥<h3>Meet other explorers</h3><p>Online friends and guild features need a connected multiplayer backend.</p></div></section>
+
+      <section id="page-creator" class="page"><p class="eyebrow">CREATE SOMETHING NEW</p><h2>Creator Hub</h2><p class="muted">Create a concept and save it to this device.</p><div class="creator-layout"><div class="creator-categories" id="creatorCategories"></div><div class="creator-form"><label>Creation name</label><input id="creationName" placeholder="e.g. Moonlight Warrior"><label>Description</label><textarea id="creationDescription" placeholder="Describe your idea..."></textarea><button class="primary" id="saveCreation">Save creation</button><p id="creatorMessage" class="message"></p></div></div><h3>Your saved creations</h3><div id="creationList" class="creation-list"></div></section>
+
+      <section id="page-shop" class="page"><p class="eyebrow">ITEM SHOP</p><h2>World Market</h2><div class="shop-note">Currencies are earned through future gameplay. Diamonds are intended to be rare.</div><div class="shop-grid"><div class="shop-item">🧥<b>Explorer Outfit</b><small>Coming soon</small></div><div class="shop-item">🪽<b>Sky Wings</b><small>Coming soon</small></div><div class="shop-item">🐲<b>Dragon Pet</b><small>Coming soon</small></div></div></section>
+      <section id="page-myhome" class="page"><p class="eyebrow">YOUR PERSONAL SPACE</p><h2>My Home</h2><div class="home-scene">🏡<span>🌳</span><span>🌸</span><span>🪴</span></div><div class="empty-panel"><h3>Home level 1</h3><p>Your house, garden, trophy room and pet room will grow as you unlock features.</p></div></section>
+      <section id="page-help" class="page"><p class="eyebrow">PLAYER SUPPORT</p><h2>Help Center</h2><div class="help-list"><details><summary>How do I save my progress?</summary><p>This starter version saves demo data in this browser on this device. Cloud save is not connected yet.</p></details><details><summary>How do I earn coins?</summary><p>The planned game economy rewards coins through missions and gameplay. The current starter build does not yet include playable missions.</p></details><details><summary>Is voice chat available?</summary><p>Not yet. Real voice chat needs a secure online service and player safety controls.</p></details><details><summary>How do I report a problem?</summary><p>For now, tell the project owner what page and action caused the issue.</p></details></div></section>
+      <section id="page-profile" class="page"><p class="eyebrow">PLAYER ACCOUNT</p><h2>Profile</h2><div class="empty-panel">👤<h3 id="profileName">Player</h3><p>World Explorer</p><button class="outline" id="profileLogout">Log out</button></div></section>
+    </main>
+    <footer>© SATYAM WORLD <span>• Prototype build 0.1</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
